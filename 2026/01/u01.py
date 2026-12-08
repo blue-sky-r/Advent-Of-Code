@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-__motd__ = '--- Day 01: ---'
+__motd__ = '--- Day 01: Dusty Shed ---'
 
 __url__ = 'http://adventofcode.com/2026/day/1'
 
@@ -35,7 +35,10 @@ class IdCount:
 
     def task_b(self, input):
         """ task B """
-        return
+        idcnt = self.id_count(input)
+        top3 = sorted(idcnt, key=idcnt.get, reverse=True)[-3:]
+        m = self.multiply([int(i) for i in top3])
+        return m
 
 
 def testcase(sut, input, result, task_b=False):
@@ -57,8 +60,7 @@ def testcase(sut, input, result, task_b=False):
 #  Task A
 # ========
 
-inputa = """
-57
+inputa = """57
 57
 55
 57
@@ -81,7 +83,17 @@ inputa = """
 76
 """
 # test cases
-testcase(IdCount(),  inputa.splitlines(),  186276)
+testcase(IdCount(), inputa.splitlines(), 186276)
 
 # 16309368
-testcase(IdCount(),  None,  16309368)
+testcase(IdCount(), None, 16309368)
+
+# ========
+#  Task B
+# ========
+
+# test cases
+testcase(IdCount(), inputa.splitlines(), 193050, task_b=True)
+
+# 60294190
+testcase(IdCount(), None, 60294190, task_b=True)
