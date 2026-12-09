@@ -22,6 +22,12 @@ class Distance:
         """ move to the next position """
         self.pos = (self.pos + 1) % len(self.waypoints)
         return self.current_pos()
+
+    def peek_pos(self, offset: int = -1) -> chr:
+        """ peek at the position by offset (default -1)"""
+        l = len(self.waypoints)
+        peekpos = (self.pos + l + offset) % l
+        return self.waypoints[peekpos]
     
     def goto(self, point: chr) -> int:
         """ goto the point and return distance walked """
@@ -33,7 +39,7 @@ class Distance:
                 break
         return dist
     
-    def task_a(self, input):
+    def task_a(self, input: str):
         """ task A """
         dist = 0
         for wp in input:
@@ -41,9 +47,21 @@ class Distance:
             if verbose: print(f"wp:{wp} dist:{dist}")
         return dist
 
-    def task_b(self, input):
+    def task_b(self, input: str):
         """ task B """
-        return
+        dist, moves, maxmoves = 0, list(input), []
+        while len(moves) > 0:
+            for offset in range(0, -len(self.waypoints), -1):
+                optmove = self.peek_pos(offset)
+                if optmove in moves:
+                    dist += self.goto(optmove)
+                    maxmoves.append(optmove)
+                    moves.remove(optmove)
+                    if verbose: print(f"max.wp:{optmove} dist:{dist} max.moves:{''.join(maxmoves)}")
+                    break
+            else:
+                print('ERR - no next move - moves:{moves} ')
+        return dist
 
 
 def testcase(sut, input, result, task_b=False):
@@ -75,3 +93,16 @@ testcase(Distance(waypoints),  "vvvvvv",  35)
 
 # 3568
 testcase(Distance(waypoints),  None,  3568)
+
+# ========
+#  Task B
+# ========
+
+# test cases
+testcase(Distance(waypoints),  "rybryb",                32, task_b=True)
+testcase(Distance(waypoints),  "vrvbvg",                33, task_b=True)
+testcase(Distance(waypoints),  "groovyyoyo",            55, task_b=True)
+testcase(Distance(waypoints),  "roygbvroygbvroygbv",   103, task_b=True)
+
+# 5845
+testcase(Distance(waypoints),  None,  5845, task_b=True)
